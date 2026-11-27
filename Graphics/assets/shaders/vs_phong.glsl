@@ -11,6 +11,7 @@ uniform vec3 u_lightWorldPosition;
 uniform vec3 u_viewWorldPosition;  
 out vec3 v_normalVector; 
 out vec3 v_surfToLight; 
+out vec3 v_surfToView; 
 
 void main() {
     //Normal vector to the surface
@@ -19,6 +20,7 @@ void main() {
     // Light position from a point
     vec3 transformedPos = (u_world * a_position).xyz; 
     v_surfToLight = u_lightWorldPosition - transformedPos; 
+    v_surfToView = u_viewWorldPosition - transformedPos; 
 
     gl_Position = u_worldViewProjection * a_position;
 }
